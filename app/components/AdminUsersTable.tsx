@@ -50,7 +50,7 @@ export default function AdminUsersTable({ users }: AdminUsersTableProps) {
 
     setDeletingId(restaurantId)
     try {
-      await fetch(`/api/admin/restaurants/${restaurantId}`, {
+      await fetch(`/api/admin/restaurants?id=${encodeURIComponent(restaurantId)}`, {
         method: 'DELETE',
       })
       router.refresh()

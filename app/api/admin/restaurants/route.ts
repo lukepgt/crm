@@ -5,7 +5,7 @@ import { getSession } from '@/lib/auth'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest) {
   try {
     const session = await getSession()
     const adminEmail = 'luke.prof@outlook.com'
@@ -15,7 +15,13 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { id } = params
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+
+    if (!id) {
+      return NextResponse.json({ error: 'Restaurant id is required' }, { status: 400 })
+    }
+
     await prisma.restaurant.delete({
       where: { id },
     })
