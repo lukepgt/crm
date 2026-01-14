@@ -1,0 +1,119 @@
+
+> restaurant-crm@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.15
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.8s
+ ○ Compiling / ...
+ ✓ Compiled / in 4.6s (465 modules)
+ GET / 307 in 5175ms
+ ✓ Compiled in 594ms (233 modules)
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 635ms (513 modules)
+ GET /dashboard 200 in 2274ms
+ ○ Compiling /bookings ...
+ ✓ Compiled /bookings in 587ms (523 modules)
+ ✓ Compiled /api/bookings in 469ms (317 modules)
+ GET /api/bookings?date=2026-01-14 200 in 736ms
+ GET /api/bookings?date=2026-01-14 200 in 842ms
+ ✓ Compiled /availability in 294ms (574 modules)
+ ✓ Compiled /api/tables in 138ms (323 modules)
+ GET /api/tables 200 in 310ms
+ GET /api/tables 200 in 406ms
+ ✓ Compiled /settings in 321ms (582 modules)
+ GET /api/tables 200 in 152ms
+ GET /api/tables 200 in 264ms
+ POST /api/tables 201 in 263ms
+ GET /api/bookings?date=2026-01-14 200 in 181ms
+ GET /api/bookings?date=2026-01-14 200 in 279ms
+ GET /api/tables 200 in 124ms
+ GET /api/tables 200 in 229ms
+ POST /api/bookings 201 in 478ms
+ GET /api/bookings?date=2026-01-14 200 in 121ms
+ GET /api/bookings?date=2026-01-14 200 in 136ms
+ GET /api/bookings?date=2026-01-14 200 in 235ms
+ GET /api/tables 200 in 133ms
+ GET /api/tables 200 in 231ms
+ ○ Compiling /customers ...
+ ✓ Compiled /customers in 513ms (581 modules)
+ ✓ Compiled in 790ms (548 modules)
+ ✓ Compiled /api/bookings in 287ms (324 modules)
+ GET /api/bookings?date=2026-01-14 200 in 525ms
+ GET /api/bookings?date=2026-01-14 200 in 633ms
+ GET /api/bookings?date=2026-01-15 200 in 120ms
+ GET /api/bookings?date=2026-01-16 200 in 114ms
+ GET /api/bookings?date=2026-01-17 200 in 121ms
+ GET /api/bookings?date=2026-01-18 200 in 116ms
+ GET /api/bookings?date=2026-01-19 200 in 117ms
+ GET /api/bookings?date=2026-01-20 200 in 112ms
+ GET /api/bookings?date=2026-01-21 200 in 115ms
+ GET /api/bookings?date=2026-01-22 200 in 122ms
+ GET /api/bookings?date=2026-01-23 200 in 117ms
+ GET /api/bookings?date=2026-01-24 200 in 116ms
+ GET /api/bookings?date=2026-01-25 200 in 119ms
+ GET /api/bookings?date=2026-01-26 200 in 130ms
+ ✓ Compiled /api/tables in 205ms (326 modules)
+ GET /api/tables 200 in 375ms
+ GET /api/tables 200 in 480ms
+ POST /api/bookings 201 in 496ms
+ GET /api/bookings?date=2026-01-26 200 in 124ms
+ GET /api/bookings?date=2026-01-14 200 in 131ms
+ GET /api/bookings?date=2026-01-14 200 in 236ms
+ GET /api/bookings?date=2026-01-13 200 in 121ms
+ GET /api/bookings?date=2026-01-12 200 in 118ms
+ GET /api/bookings?date=2026-01-11 200 in 120ms
+ GET /api/bookings?date=2026-01-12 200 in 121ms
+ GET /api/bookings?date=2026-01-13 200 in 121ms
+ ✓ Compiled in 258ms (269 modules)
+ GET /api/tables 200 in 126ms
+ GET /api/tables 200 in 230ms
+ ✓ Compiled in 142ms (269 modules)
+ ✓ Compiled in 346ms (562 modules)
+ ✓ Compiled in 1273ms (576 modules)
+ ✓ Compiled in 1ms (307 modules)
+ ✓ Compiled in 1ms (307 modules)
+ ✓ Compiled in 1ms (307 modules)
+ GET /api/tables 200 in 2768ms
+ GET /api/tables 200 in 2862ms
+ ○ Compiling /api/customers/reset ...
+ ✓ Compiled /api/customers/reset in 1001ms (318 modules)
+ POST /api/customers/reset 200 in 1446ms
+ ✓ Compiled /api/bookings in 350ms (326 modules)
+ GET /api/bookings?date=2026-01-14 200 in 554ms
+ GET /api/bookings?date=2026-01-14 200 in 661ms
+ ✓ Compiled /api/tables in 192ms (328 modules)
+ GET /api/tables 200 in 387ms
+ GET /api/tables 200 in 494ms
+ GET /api/bookings?date=2026-01-14 200 in 140ms
+ GET /api/bookings?date=2026-01-14 200 in 257ms
+ GET /api/bookings?date=2026-01-13 200 in 124ms
+ ✓ Compiled in 517ms (593 modules)
+ ✓ Compiled in 607ms (593 modules)
+ ✓ Compiled /api/tables in 160ms (307 modules)
+ GET /api/tables 200 in 406ms
+ GET /api/tables 200 in 513ms
+ ✓ Compiled /api/customers/reset in 204ms (320 modules)
+ POST /api/customers/reset 200 in 838ms
+ ✓ Compiled /api/bookings in 122ms (328 modules)
+ GET /api/bookings?date=2026-01-14 200 in 263ms
+ GET /api/bookings?date=2026-01-14 200 in 372ms
+ GET /api/bookings?date=2026-01-13 200 in 122ms
+ GET /api/bookings?date=2026-01-12 200 in 113ms
+ GET /api/bookings?date=2026-01-11 200 in 121ms
+ GET /api/bookings?date=2026-01-10 200 in 115ms
+ GET /api/bookings?date=2026-01-09 200 in 115ms
+ GET /api/bookings?date=2026-01-08 200 in 117ms
+ GET /api/bookings?date=2026-01-07 200 in 112ms
+ GET /api/bookings?date=2026-01-06 200 in 115ms
+ GET /api/bookings?date=2026-01-05 200 in 111ms
+ GET /api/bookings?date=2026-01-04 200 in 113ms
+ GET /api/bookings?date=2026-01-03 200 in 113ms
+ GET /api/bookings?date=2026-01-02 200 in 111ms
+ GET /api/bookings?date=2026-01-01 200 in 121ms
+ GET /dashboard 200 in 1395ms
+ GET /dashboard 200 in 1410ms
+ GET /dashboard 200 in 965ms

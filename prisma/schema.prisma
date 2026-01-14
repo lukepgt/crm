@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AutomationLog {
+  id           String     @id
+  restaurantId String
+  customerId   String
+  orderId      String
+  action       String
+  status       String
+  message      String?
+  createdAt    DateTime   @default(now())
+  Restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([restaurantId])
+}
+
+model Customer {
+  id           String         @id
+  restaurantId String
+  phone        String?
+  email        String?
+  name         String?
+  visitCount   Int            @default(0)
+  totalSpend   Float          @default(0)
+  totalPeople  Int            @default(0)
+  status       CustomerStatus @default(NEW)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime
+  Restaurant   Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  Order        Order[]
+
+  @@index([email])
+  @@index([phone])
+  @@index([restaurantId])
+}
+
+model Order {
+  id           String     @id
+  restaurantId String
+  customerId   String
+  amount       Float
+  createdAt    DateTime   @default(now())
+  Customer     Customer   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  Restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([restaurantId])
+}
+
+model Booking {
+  id           String   @id
+  restaurantId String
+  firstName    String
+  lastName     String
+  phone        String?
+  email        String?
+  numberOfPeople Int
+  bookingDate  DateTime
+  bookingTime  String
+  tableNumber  String?
+  specialEvent String?
+  notes        String?
+  status       BookingStatus @default(CONFIRMED)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime
+  Restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([restaurantId])
+  @@index([bookingDate])
+}
+
+model Restaurant {
+  id            String          @id
+  name          String
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime
+  AutomationLog AutomationLog[]
+  Booking       Booking[]
+  Customer      Customer[]
+  Order         Order[]
+  Table         Table[]
+  User          User[]
+}
+
+model User {
+  id           String     @id
+  email        String     @unique
+  passwordHash String
+  name         String
+  restaurantId String
+  isSuspended  Boolean    @default(false)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime
+  Restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([restaurantId])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model test {
+  id         BigInt   @id @default(autoincrement())
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}
+
+enum CustomerStatus {
+  NEW
+  REGULAR
+  VIP
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+model Table {
+  id           String     @id @default(cuid())
+  restaurantId String
+  number       String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime
+  Restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, number])
+  @@index([restaurantId])
+}
